@@ -130,11 +130,19 @@ public class ClaimChecker {
                                 | :---: | --- |
                                 """;
             for(int i=0;i<claims.size();i++) {
-                returnText += "| %s | %s |\n".formatted(claims.get(i),passages.get(i));
+                // Keep source text inside its Markdown table cell. Pasted web text can
+                // contain pipes or line breaks, both of which otherwise split a row.
+                returnText += "| %s | %s |\n".formatted(
+                        escapeMarkdownCell(claims.get(i)),
+                        escapeMarkdownCell(passages.get(i)));
             }
             return (returnText);
         } else {
             return "No api key found";
         }
+    }
+
+    private String escapeMarkdownCell(String value) {
+        return value.replaceAll("\\R+", " ").replace("|", "\\|");
     }
 }
